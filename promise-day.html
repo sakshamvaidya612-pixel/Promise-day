@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Promises to You 💝</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; overflow-x: hidden; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .hearts-container { position: fixed; width: 100%; height: 100%; overflow: hidden; z-index: 0; pointer-events: none; }
+        .heart { position: absolute; font-size: 20px; color: rgba(255, 255, 255, 0.3); animation: float 15s infinite; bottom: -100px; }
+        @keyframes float { 0% { transform: translateY(0) rotate(0deg); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; } }
+        .page { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; padding: 20px; }
+        #cover { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%); flex-direction: column; text-align: center; }
+        .cover-photo-container { width: 300px; height: 400px; border-radius: 30px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.3); margin-bottom: 30px; position: relative; transform: scale(0); animation: popIn 1s ease forwards 0.5s; border: 5px solid white; }
+        .cover-photo { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .cover-photo-container:hover .cover-photo { transform: scale(1.1); }
+        @keyframes popIn { to { transform: scale(1); } }
+        .cover-title { font-family: 'Dancing Script', cursive; font-size: 4rem; color: #d63384; text-shadow: 2px 2px 4px rgba(0,0,0,0.1); margin-bottom: 10px; opacity: 0; animation: fadeInUp 1s ease forwards 1s; }
+        .cover-subtitle { font-size: 1.5rem; color: #6c757d; margin-bottom: 30px; opacity: 0; animation: fadeInUp 1s ease forwards 1.3s; }
+        .start-btn { padding: 15px 40px; font-size: 1.2rem; background: linear-gradient(45deg, #ff6b6b, #feca57); border: none; border-radius: 50px; color: white; cursor: pointer; box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4); transition: all 0.3s ease; opacity: 0; animation: fadeInUp 1s ease forwards 1.6s; font-family: 'Poppins', sans-serif; }
+        .start-btn:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 15px 40px rgba(255, 107, 107, 0.6); }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        #promises { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); flex-direction: column; padding: 50px 20px; }
+        .section-title { font-family: 'Dancing Script', cursive; font-size: 3.5rem; color: #495057; margin-bottom: 50px; text-align: center; }
+        .promises-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; width: 100%; }
+        .promise-card { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border-radius: 25px; padding: 30px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); transform: translateY(50px); opacity: 0; transition: all 0.5s ease; cursor: pointer; position: relative; overflow: hidden; }
+        .promise-card.visible { transform: translateY(0); opacity: 1; }
+        .promise-card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 20px 60px rgba(0,0,0,0.2); }
+        .promise-number { position: absolute; top: -20px; right: -20px; width: 80px; height: 80px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; color: white; opacity: 0.2; transition: all 0.3s ease; }
+        .promise-card:hover .promise-number { opacity: 1; transform: scale(1.1); }
+        .promise-icon { font-size: 3rem; margin-bottom: 15px; display: block; }
+        .promise-text { font-size: 1.1rem; color: #495057; line-height: 1.6; font-weight: 300; }
+        .promise-card::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); transition: left 0.5s ease; }
+        .promise-card:hover::before { left: 100%; }
+        #gallery { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); flex-direction: column; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1000px; width: 100%; }
+        .gallery-item { position: relative; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2); transform: scale(0.8); opacity: 0; transition: all 0.5s ease; aspect-ratio: 1; }
+        .gallery-item.visible { transform: scale(1); opacity: 1; }
+        .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .gallery-item:hover img { transform: scale(1.15); }
+        .gallery-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.7), transparent); padding: 20px; color: white; transform: translateY(100%); transition: transform 0.3s ease; }
+        .gallery-item:hover .gallery-overlay { transform: translateY(0); }
+        #final { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); flex-direction: column; text-align: center; color: white; }
+        .final-message { font-family: 'Dancing Script', cursive; font-size: 3rem; margin-bottom: 30px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .heart-btn { width: 100px; height: 100px; background: linear-gradient(135deg, #ff6b6b, #ee5a24); border: none; border-radius: 50%; font-size: 3rem; cursor: pointer; box-shadow: 0 10px 40px rgba(255, 107, 107, 0.5); transition: all 0.3s ease; animation: heartbeat 1.5s ease-in-out infinite; }
+        @keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        .heart-btn:hover { transform: scale(1.2); box-shadow: 0 15px 50px rgba(255, 107, 107, 0.7); }
+        .hidden-message { margin-top: 30px; font-size: 1.5rem; opacity: 0; transform: translateY(20px); transition: all 0.5s ease; }
+        .hidden-message.show { opacity: 1; transform: translateY(0); }
+        .nav-dots { position: fixed; right: 30px; top: 50%; transform: translateY(-50%); z-index: 1000; display: flex; flex-direction: column; gap: 15px; }
+        .nav-dot { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,0.5); cursor: pointer; transition: all 0.3s ease; border: 2px solid transparent; }
+        .nav-dot.active { background: white; transform: scale(1.3); border-color: #ff6b6b; }
+        @media (max-width: 768px) { .cover-title { font-size: 2.5rem; } .cover-photo-container { width: 250px; height: 330px; } .section-title { font-size: 2.5rem; } .promises-container { grid-template-columns: 1fr; } .gallery-grid { grid-template-columns: 1fr; } .gallery-item:nth-child(1) { grid-column: span 1; grid-row: span 1; } .final-message { font-size: 2rem; } }
+        .sparkle { position: absolute; width: 4px; height: 4px; background: white; border-radius: 50%; animation: sparkle 1s ease-in-out infinite; }
+        @keyframes sparkle { 0%, 100% { opacity: 0; transform: scale(0); } 50% { opacity: 1; transform: scale(1); } }
+    </style>
+</head>
+<body>
+    <div class="hearts-container" id="hearts"></div>
+    <div class="nav-dots">
+        <div class="nav-dot active" onclick="scrollToSection('cover')"></div>
+        <div class="nav-dot" onclick="scrollToSection('promises')"></div>
+        <div class="nav-dot" onclick="scrollToSection('gallery')"></div>
+        <div class="nav-dot" onclick="scrollToSection('final')"></div>
+    </div>
+    <section class="page" id="cover">
+        <div class="cover-photo-container">
+            <img src="https://i.postimg.cc/cJj73mJG/Whats-App-Image-2026-02-11-at-9-58-14-PM-(1).jpg" alt="Us Together" class="cover-photo">
+        </div>
+        <h1 class="cover-title">Happy Promise Day</h1>
+        <p class="cover-subtitle">My Love, My Everything 💕</p>
+        <button class="start-btn" onclick="scrollToSection('promises')">See My Promises 💌</button>
+    </section>
+    <section class="page" id="promises">
+        <h2 class="section-title">My Promises to You</h2>
+        <div class="promises-container">
+            <div class="promise-card" onclick="animateCard(this)">
+                <div class="promise-number">1</div>
+                <span class="promise-icon">🏠</span>
+                <p class="promise-text">I promise to be your safe place forever, regardless of anything. No matter what storms come our way, you'll always find shelter in my arms.</p>
+            </div>
+            <div class="promise-card" onclick="animateCard(this)">
+                <div class="promise-number">2</div>
+                <span class="promise-icon">🤝</span>
+                <p class="promise-text">I promise to be by your side no matter how hard it gets. Through every challenge and every victory, I'll be right there holding your hand.</p>
+            </div>
+            <div class="promise-card" onclick="animateCard(this)">
+                <div class="promise-number">3</div>
+                <span class="promise-icon">👂</span>
+                <p class="promise-text">I promise to make you feel heard and appreciated regardless of how many problems you come to me with. Your voice matters, always.</p>
+            </div>
+            <div class="promise-card" onclick="animateCard(this)">
+                <div class="promise-number">4</div>
+                <span class="promise-icon">😢💕</span>
+                <p class="promise-text">I can't promise that you will never cry (since you're my crybaby), but I promise that you won't ever be alone while crying. I'll always be there with tissues and hugs.</p>
+            </div>
+            <div class="promise-card" onclick="animateCard(this)">
+                <div class="promise-number">5</div>
+                <span class="promise-icon">👑</span>
+                <p class="promise-text">I promise to always try my best to keep you happy and loved like my princess. You deserve nothing less than the world, my queen.</p>
+            </div>
+        </div>
+    </section>
+    <section class="page" id="gallery">
+        <h2 class="section-title">Our Beautiful Moments</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://i.postimg.cc/8cfhwrjs/Whats-App-Image-2026-02-11-at-10-19-11-PM.jpg" alt="Moment 1">
+                <div class="gallery-overlay"><p>That smile I fell for 💕</p></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.postimg.cc/0QMfX4BT/Whats-App-Image-2026-02-11-at-10-17-37-PM-(1).jpg" alt="Moment 2">
+                <div class="gallery-overlay"><p>Together forever 🤗</p></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.postimg.cc/4yp1s9Zj/Whats-App-Image-2026-02-11-at-10-17-37-PM.jpg" alt="Moment 3">
+                <div class="gallery-overlay"><p>My favorite person 🥰</p></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.postimg.cc/cJj73mJG/Whats-App-Image-2026-02-11-at-9-58-14-PM-(1).jpg" alt="Moment 4">
+                <div class="gallery-overlay"><p>My heart belongs to you 💝</p></div>
+            </div>
+        </div>
+    </section>
+    <section class="page" id="final">
+        <h2 class="final-message">Forever & Always Yours</h2>
+        <button class="heart-btn" onclick="revealMessage()">💝</button>
+        <p class="hidden-message" id="secretMessage">I love you more than words can express.<br>You're my today and all of my tomorrows. 💕</p>
+    </section>
+    <script>
+        function createHearts() { const container = document.getElementById('hearts'); const heartSymbols = ['💕', '💖', '💗', '💓', '💝', '💘']; setInterval(() => { const heart = document.createElement('div'); heart.className = 'heart'; heart.innerHTML = heartSymbols[Math.floor(Math.random() * heartSymbols.length)]; heart.style.left = Math.random() * 100 + '%'; heart.style.animationDuration = (Math.random() * 10 + 10) + 's'; heart.style.fontSize = (Math.random() * 20 + 15) + 'px'; container.appendChild(heart); setTimeout(() => heart.remove(), 20000); }, 500); }
+        createHearts();
+        function scrollToSection(id) { document.getElementById(id).scrollIntoView({ behavior: 'smooth' }); }
+        window.addEventListener('scroll', () => { const sections = ['cover', 'promises', 'gallery', 'final']; const scrollPosition = window.scrollY + window.innerHeight / 2; sections.forEach((section, index) => { const element = document.getElementById(section); const offsetTop = element.offsetTop; const offsetBottom = offsetTop + element.offsetHeight; const dots = document.querySelectorAll('.nav-dot'); if (scrollPosition >= offsetTop && scrollPosition < offsetBottom) { dots.forEach(dot => dot.classList.remove('active')); dots[index].classList.add('active'); } }); checkAnimations(); });
+        function checkAnimations() { const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); } }); }, { threshold: 0.1 }); document.querySelectorAll('.promise-card, .gallery-item').forEach(el => { observer.observe(el); }); }
+        function animateCard(card) { card.style.transform = 'scale(0.95)'; setTimeout(() => { card.style.transform = ''; }, 200); for (let i = 0; i < 5; i++) { const sparkle = document.createElement('div'); sparkle.className = 'sparkle'; sparkle.style.left = Math.random() * 100 + '%'; sparkle.style.top = Math.random() * 100 + '%'; sparkle.style.animationDelay = Math.random() * 0.5 + 's'; card.appendChild(sparkle); setTimeout(() => sparkle.remove(), 1000); } }
+        function revealMessage() { const message = document.getElementById('secretMessage'); message.classList.toggle('show'); for (let i = 0; i < 20; i++) { setTimeout(() => { const heart = document.createElement('div'); heart.innerHTML = '💖'; heart.style.position = 'fixed'; heart.style.left = '50%'; heart.style.top = '50%'; heart.style.fontSize = '2rem'; heart.style.pointerEvents = 'none'; heart.style.zIndex = '9999'; heart.style.transform = `rotate(${Math.random() * 360}deg)`; document.body.appendChild(heart); const angle = (Math.PI * 2 * i) / 20; let x = 0, y = 0; let opacity = 1; const animate = () => { x += Math.cos(angle) * 5; y += Math.sin(angle) * 5; opacity -= 0.02; heart.style.left = `calc(50% + ${x}px)`; heart.style.top = `calc(50% + ${y}px)`; heart.style.opacity = opacity; if (opacity > 0) { requestAnimationFrame(animate); } else { heart.remove(); } }; animate(); }, i * 50); } }
+        checkAnimations();
+        const coverPhoto = document.querySelector('.cover-photo-container');
+        if (coverPhoto) { coverPhoto.addEventListener('mousemove', (e) => { const rect = coverPhoto.getBoundingClientRect(); const x = e.clientX - rect.left; const y = e.clientY - rect.top; const centerX = rect.width / 2; const centerY = rect.height / 2; const rotateX = (y - centerY) / 20; const rotateY = (centerX - x) / 20; coverPhoto.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`; }); coverPhoto.addEventListener('mouseleave', () => { coverPhoto.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)'; }); }
+    </script>
+</body>
+</html>
